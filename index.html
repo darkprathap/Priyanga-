@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <title>Priyanga — My Forever Queen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="go(0);return false"><span class="brand-mark">P</span><span>FOR PRIYANGA</span></a>
+    <div class="top-right"><span class="date-pill">02 DECEMBER · HER DAY</span><button class="sound-btn" id="soundBtn" onclick="toggleSound()" aria-label="Toggle music">♫</button></div>
+  </header>
+
+  <main>
+    <section class="page active" id="page0">
+      <div class="hero">
+        <div class="eyebrow"><span class="sparkle">✦</span> A LITTLE UNIVERSE MADE FOR YOU <span class="sparkle">✦</span></div>
+        <h1>Happy Birthday,<br><em>Priyanga!</em></h1>
+        <p class="hero-copy">Today, the world celebrates you. And I made a tiny world just for you — filled with fun, memories, and all my love.</p>
+        <div class="hero-actions"><button class="primary" onclick="go(1)">Enter your birthday world <span>→</span></button><span class="micro">5 little surprises are waiting</span></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="big-heart">♥</div><span class="float f1">✦</span><span class="float f2">♡</span><span class="float f3">✧</span><span class="float f4">✦</span><div class="art-caption">THE ONE & ONLY<br><b>PRIYANGA</b></div></div>
+      </div>
+      <div class="bottom-note">MADE WITH LOVE · FROM YOUR FOREVER PARTNER IN CRIME</div>
+    </section>
+
+    <section class="page" id="page1">
+      <div class="page-head"><div class="step">01 / 05 · THE CELEBRATION</div><h2>Pop the birthday<br><em>balloons!</em></h2><p>Tap 10 balloons and release your birthday wishes into the sky.</p></div>
+      <div class="game-card balloon-card">
+        <div class="game-meta"><span>🎈 BALLOON BLAST</span><span id="balloonScore">0 / 10</span></div>
+        <div class="balloon-field" id="balloonField"><div class="game-instruction">Tap the balloons to pop them!</div></div>
+        <div class="game-footer"><span id="balloonMsg">Ready, birthday girl?</span><button class="small-btn" onclick="resetBalloons()">Restart</button></div>
+      </div>
+      <button class="next-link" onclick="go(2)">Next surprise <span>→</span></button>
+    </section>
+
+    <section class="page" id="page2">
+      <div class="page-head"><div class="step">02 / 05 · SISTER KNOWS BEST</div><h2>How well do you know<br><em>our bond?</em></h2><p>Answer these fun questions. Let's see your sibling superpower!</p></div>
+      <div class="game-card quiz-card">
+        <div class="game-meta"><span>🧠 SIBLING QUIZ</span><span id="quizProgress">QUESTION 1 / 4</span></div>
+        <div class="quiz-content"><h3 id="quizQuestion">Loading question...</h3><div class="options" id="quizOptions"></div><p class="feedback" id="quizFeedback"></p><button class="primary quiz-next" id="quizNext" onclick="nextQuestion()" disabled>Next question →</button></div>
+      </div>
+      <button class="next-link" onclick="go(3)">Next surprise <span>→</span></button>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="page-head"><div class="step">03 / 05 · LOVE IN THE AIR</div><h2>Catch the flying<br><em>hearts!</em></h2><p>Catch as many hearts as you can before the 20-second timer ends.</p></div>
+      <div class="game-card catch-card">
+        <div class="game-meta"><span>💗 HEART CATCHER</span><span>TIME <b id="catchTime">20</b>s · SCORE <b id="catchScore">0</b></span></div>
+        <div class="catch-field" id="catchField"><div class="catch-start"><div class="catch-icon">♡</div><p>Ready to catch some love?</p><button class="primary" onclick="startCatch()">Start game</button></div></div>
+        <div class="game-footer"><span id="catchMsg">Every heart is a little reminder that you are loved.</span><button class="small-btn" onclick="startCatch()">Play again</button></div>
+      </div>
+      <button class="next-link" onclick="go(4)">Next surprise <span>→</span></button>
+    </section>
+
+    <section class="page" id="page4">
+      <div class="page-head"><div class="step">04 / 05 · A LITTLE BRAIN TEASER</div><h2>Find the matching<br><em>memories!</em></h2><p>Flip the cards and match all 6 pairs. You can do it, Priyanga!</p></div>
+      <div class="game-card memory-card">
+        <div class="game-meta"><span>🃏 MEMORY MATCH</span><span>MOVES <b id="moves">0</b> · PAIRS <b id="pairs">0 / 6</b></span></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <div class="game-footer"><span id="memoryMsg">Two cards at a time. Find all the pairs!</span><button class="small-btn" onclick="setupMemory()">Shuffle</button></div>
+      </div>
+      <button class="next-link" onclick="go(5)">Open your final surprise <span>→</span></button>
+    </section>
+
+    <section class="page" id="page5">
+      <div class="page-head"><div class="step">05 / 05 · FROM MY HEART TO YOURS</div><h2>One letter, a million<br><em>feelings.</em></h2><p>You finished all the surprises. Now, this one's only for you.</p></div>
+      <div class="letter-wrap">
+        <div class="letter-top"><span>✦ A LETTER FOR PRIYANGA ✦</span><span>02 · 12 · 2026</span></div>
+        <div class="letter">
+          <div class="letter-icon">♡</div>
+          <h3>Dear Priyanga akka,</h3>
+          <p>Intha world-la enakku kidaicha best gift-na adhu nee dhaan akka. Un kooda sanda poduradhum, sirikkuradhum, chinna chinna moments share pannuradhum — idhellam en life-la romba special.</p>
+          <p>Sometimes naan solla maaten, but nee enakku evlo important-nu words-la explain panna mudiyadhu. Enakku kashtam varumbodhu support pannura oru person, happy-aa irukkumbodhu en kooda celebrate pannura person, enna thittinaalum care pannura person — adhu nee dhaan.</p>
+          <p>And one funny truth: <strong>MY SISTER IS MY BANK! 😄💸</strong> Enakku money venumna first nyabagam varradhu nee dhaan! Aana un money vida, un love and support dhaan enakku romba precious. Interest illama love kudukkura world-oda best bank nee! 😂❤️</p>
+          <p>Un dreams ellam nijamaaganum. Nee eppovum happy-aa, healthy-aa, confident-aa irukkanum. Un face-la irukkura smile eppovum disappear aaga koodadhu. Life-la nee achieve panna pora ella success-um naan proud-aa paakanum.</p>
+          <p>Namma rendu perukkum evlo vayasu aanaalum, nee enakku always special akka dhaan. Distance, fights, time — edhu vandhaalum namma bond change aagaadhu.</p>
+          <p class="wish-line">Happy Birthday, my dearest Priyanga akka! 👑🎂<br>Love you loads — forever your thambi. ❤️</p>
+          <div class="signature">With endless love,<br><b>Your thambi 🤍</b></div>
+        </div>
+        <div class="letter-bottom">THIS PAGE IS A HUG YOU CAN KEEP FOREVER</div>
+      </div>
+      <div class="final-actions"><button class="primary" onclick="celebrate()">🎉 Celebrate Priyanga!</button><button class="outline-btn" onclick="go(0)">Replay from beginning ↺</button></div>
+      <div id="celebrationMsg" class="celebration-msg"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Website pages">
+    <button class="nav-item active" onclick="go(0)"><span>✦</span><small>Home</small></button>
+    <button class="nav-item" onclick="go(1)"><span>🎈</span><small>Pop</small></button>
+    <button class="nav-item" onclick="go(2)"><span>🧠</span><small>Quiz</small></button>
+    <button class="nav-item" onclick="go(3)"><span>💗</span><small>Catch</small></button>
+    <button class="nav-item" onclick="go(4)"><span>🃏</span><small>Match</small></button>
+    <button class="nav-item" onclick="go(5)"><span>💌</span><small>Letter</small></button>
+  </nav>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
